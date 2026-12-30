@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SourceTrace</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>SourceTrace</h1>
+        <p class="subtitle">Connect claims with their original evidence.</p>
+
+        <label for="claim">AI-Generated Claim</label>
+        <textarea id="claim" placeholder="Enter the claim you want to verify..."></textarea>
+
+        <label for="sourceUrl">Source Webpage URL</label>
+        <input type="url" id="sourceUrl" placeholder="https://example.com">
+
+        <label for="passage">Supporting Evidence</label>
+        <textarea id="passage" placeholder="Paste the exact supporting passage..."></textarea>
+
+        <button id="generateBtn">Generate Evidence Link</button>
+
+        <div id="result" class="result">
+            <p id="message"></p>
+            <input type="text" id="evidenceLink" readonly>
+            <button id="copyBtn">Copy Link</button>
+            <button id="openBtn">Open Evidence</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "SourceTrace",
+  "version": "4.0.0",
+  "description": "Automatic claim-to-evidence navigation for Google AI Overviews.",
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "offscreen"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SourceTrace"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.co.in/search*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "matcher.js",
+        "highlighter.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
